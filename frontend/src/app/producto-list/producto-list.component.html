@@ -1,0 +1,54 @@
+<div class="contenedor">
+  <h2>Productos</h2>
+
+  <form (ngSubmit)="guardar()">
+    <input [(ngModel)]="productoActual.codigo_sku" name="codigo_sku" placeholder="Código SKU" required />
+    <input [(ngModel)]="productoActual.nombre" name="nombre" placeholder="Nombre" required />
+    <input [(ngModel)]="productoActual.descripcion" name="descripcion" placeholder="Descripción" />
+    <select [(ngModel)]="productoActual.id_categoria" name="id_categoria" required>
+      <option [ngValue]="0" disabled>-- Selecciona categoría --</option>
+      <option *ngFor="let c of categorias" [ngValue]="c.id_categoria">{{ c.nombre }}</option>
+    </select>
+
+    <select [(ngModel)]="productoActual.id_proveedor" name="id_proveedor">
+      <option [ngValue]="null">-- Sin proveedor --</option>
+      <option *ngFor="let pr of proveedores" [ngValue]="pr.id_proveedor">{{ pr.nombre_empresa }}</option>
+    </select>
+    <input [(ngModel)]="productoActual.precio_compra" name="precio_compra" type="number" step="0.01" placeholder="Precio compra" />
+    <input [(ngModel)]="productoActual.precio_venta" name="precio_venta" type="number" step="0.01" placeholder="Precio venta" required />
+    <input [(ngModel)]="productoActual.marca" name="marca" placeholder="Marca" />
+
+    <button type="submit">{{ editando ? 'Actualizar' : 'Crear' }}</button>
+    <button type="button" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>SKU</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Proveedor</th>
+        <th>Precio venta</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.id_producto }}</td>
+        <td>{{ p.codigo_sku }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.categoria_nombre }}</td>
+        <td>{{ p.proveedor_nombre }}</td>
+        <td>{{ p.precio_venta | currency:'HNL' }}</td>
+        <td>{{ p.estado }}</td>
+        <td>
+          <button (click)="editar(p)">Editar</button>
+          <button (click)="eliminar(p.id_producto)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

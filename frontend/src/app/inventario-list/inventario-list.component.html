@@ -1,0 +1,51 @@
+<div class="contenedor">
+  <h2>Inventario</h2>
+
+  <form (ngSubmit)="guardar()">
+    <select [(ngModel)]="registroActual.id_producto" name="id_producto" required>
+      <option [ngValue]="0" disabled>-- Selecciona producto --</option>
+      <option *ngFor="let p of productos" [ngValue]="p.id_producto">{{ p.nombre }} ({{ p.codigo_sku }})</option>
+    </select>
+
+    <select [(ngModel)]="registroActual.id_sucursal" name="id_sucursal" required>
+      <option [ngValue]="0" disabled>-- Selecciona sucursal --</option>
+      <option *ngFor="let s of sucursales" [ngValue]="s.id_sucursal">{{ s.nombre }}</option>
+    </select>
+    <input [(ngModel)]="registroActual.cantidad" name="cantidad" type="number" placeholder="Cantidad" required />
+    <input [(ngModel)]="registroActual.stock_minimo" name="stock_minimo" type="number" placeholder="Stock mínimo" />
+    <input [(ngModel)]="registroActual.stock_maximo" name="stock_maximo" type="number" placeholder="Stock máximo" />
+
+    <button type="submit">{{ editando ? 'Actualizar' : 'Crear' }}</button>
+    <button type="button" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Producto</th>
+        <th>SKU</th>
+        <th>Sucursal</th>
+        <th>Cantidad</th>
+        <th>Stock mín.</th>
+        <th>Stock máx.</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let i of registros">
+        <td>{{ i.id_inventario }}</td>
+        <td>{{ i.producto_nombre }}</td>
+        <td>{{ i.codigo_sku }}</td>
+        <td>{{ i.sucursal_nombre }}</td>
+        <td [class.bajo-stock]="i.cantidad <= (i.stock_minimo || 0)">{{ i.cantidad }}</td>
+        <td>{{ i.stock_minimo }}</td>
+        <td>{{ i.stock_maximo }}</td>
+        <td>
+          <button (click)="editar(i)">Editar</button>
+          <button (click)="eliminar(i.id_inventario)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
